@@ -261,7 +261,7 @@
         <h1 id="heroTitle"><span class="name">은지 님</span>, 오늘도<br>베리가 챙겨둘게요</h1>
         <p class="lede">블로그·인스타 4건, 체험단·혜택 7건, 일정·메모 5건을 한 장에 모았어요.</p>
         <div class="chips">
-          <span class="chip hot"><i>⏰</i> 오늘 마감 2곳</span>
+          <span class="chip hot"><i>⏰</i> <span id="chipToday">오늘 마감 2곳</span></span>
           <span class="chip"><i>🗓</i> 12/4 검진·두피케어</span>
           <span class="chip"><i>✍️</i> 콘텐츠 4건</span>
         </div>
@@ -877,6 +877,13 @@
     else if (n === 1) { el.textContent = '내일'; }
     else if (n < 0) { el.classList.remove('today'); }
   });
+
+  /* ---------- 히어로 배지 ---------- */
+  var chipToday = $('#chipToday');
+  if (chipToday) {
+    var closing = $$('.dday.soon').filter(function (el) { return dayDiff(el.getAttribute('data-due')) === 0; }).length;
+    chipToday.textContent = closing ? '오늘 마감 ' + closing + '곳' : '오늘 마감 없음';
+  }
 
   /* ---------- 필터 ---------- */
   var cards = $$('#board .card');
